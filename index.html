@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>墙屏入口</title>
+<style>
+body{margin:0;overflow:hidden;background:#10191e;color:#fff5dc;text-align:center;font:18px sans-serif}main{display:flex;align-items:center;justify-content:center;height:100vh}b{color:#f5cc86;font-size:26px}p{color:#c2d1d5}button{padding:12px 38px;border:0;border-radius:12px;background:#ffda97;font-size:18px}
+@media(orientation:portrait){main{position:absolute;top:0;left:100%;height:100vw;width:100vh;transform-origin:0 0;transform:rotate(90deg)}}
+</style>
+<main><div><b>我的家</b><p id="info">正在连接墙屏…</p><button onclick="location.reload()">重试</button></div></main>
+<script>
+(function(){
+ if(location.protocol!=='https:'){location.replace('https://xingrk.github.io/v38/');return}
+ function retry(){document.getElementById('info').textContent='等待中控上线，15 秒后重试';setTimeout(start,15000)}
+ function get(url,success){
+ var x=new XMLHttpRequest();x.open('GET',url,true);x.timeout=12000;
+ x.onload=function(){if(x.status===200)success(x.responseText);else retry()};
+ x.ontimeout=x.onerror=retry;x.send(null)}
+ function start(){get('./target.txt?t='+Date.now(),function(raw){
+ var url=raw.trim(); if(!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(url))return retry();
+ get(url+'/ready',function(t){if(t==='ready')location.replace(url+'/');else retry()})})}
+ start()
+})()
+</script></html>
